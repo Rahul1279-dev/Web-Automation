@@ -5,6 +5,9 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.by import By
 import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 class WebAutomation:
     def __init__(self):
@@ -68,7 +71,7 @@ class WebAutomation:
 
 if __name__ == "__main__":
     web_automation = WebAutomation()
-    web_automation.login("rahul", "rahuL@3277")
+    web_automation.login(os.getenv("USERNAME"), os.getenv("PASSWORD"))
     web_automation.fill_form("John Smith", "johnsmith@gmail.com", "street-1", "street-2")
     web_automation.download()
     web_automation.close()
